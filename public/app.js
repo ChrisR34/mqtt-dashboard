@@ -2,6 +2,18 @@ const $ = id => document.getElementById(id);
 const MAX_POINTS = 20;
 const MAX_LOG = 50;
 
+// Sets a card value, shows a rising/falling arrow and replays the pop animation when it changes
+function setValue(id, text) {
+  const el = $(id);
+  if (el.textContent === text) return;
+  const prev = parseFloat(el.textContent); // NaN for the initial "--", so no arrow yet
+  if (!isNaN(prev)) el.parentElement.dataset.trend = parseFloat(text) > prev ? 'up' : 'down';
+  el.textContent = text;
+  el.classList.remove('flash');
+  void el.offsetWidth; // restart the animation
+  el.classList.add('flash');
+}
+
 const tempHistory = [];
 const timeLabels = [];
 
@@ -53,7 +65,7 @@ function weatherIcon(code) {
 }
 
 function addTemp(value) {
-  $('temp').textContent = value.toFixed(1);
+  setValue('temp', value.toFixed(1));
   tempHistory.push(value);
   timeLabels.push(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
   if (tempHistory.length > MAX_POINTS) { tempHistory.shift(); timeLabels.shift(); }
@@ -78,14 +90,15 @@ function log(text) {
 function handle({ topic, data }) {
   if (topic === 'weather/forecast') {
     const w = JSON.parse(data);
-    $('forecast').textContent = w.temperature_2m.toFixed(1);
+    setValue('forecast', w.temperature_2m.toFixed(1));
     $('weather-icon').textContent = weatherIcon(w.weathercode);
-    $('wind').textContent = w.windspeed_10m.toFixed(1);
+    $('weather-icon').className = w.weathercode === 0 ? 'spin' : 'bob';
+    setValue('wind', w.windspeed_10m.toFixed(1));
     log(`Outside weather: ${w.temperature_2m}°C, ${w.relative_humidity_2m}% RH, wind ${w.windspeed_10m} km/h`);
     return;
   }
   if (topic.includes('temp')) addTemp(parseFloat(data));
-  else if (topic.includes('rh')) $('humidity').textContent = parseFloat(data).toFixed(1);
+  else if (topic.includes('rh')) setValue('humidity', parseFloat(data).toFixed(1));
   log(`${topic}: ${data}`);
 }
 
