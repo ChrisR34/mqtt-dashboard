@@ -42,6 +42,12 @@ mosquitto_pub -t home/sensor/temp -m 21.4
 mosquitto_pub -t home/sensor/rh -m 48
 ```
 
+Or simulate a sensor that sends a new random reading every 10 seconds (stop with `Ctrl+C`):
+
+```sh
+while true; do mosquitto_pub -t home/sensor/temp -m "$((RANDOM%5+19)).$((RANDOM%10))"; mosquitto_pub -t home/sensor/rh -m $((RANDOM%20+40)); sleep 10; done
+```
+
 ## Configuration
 
 - `PORT` (default `3000`) and `MQTT_URL` (default `mqtt://localhost:1883`) can be set as environment variables.
