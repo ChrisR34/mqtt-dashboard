@@ -1,50 +1,34 @@
-\# MQTT Sensor Dashboard
+# MQTT Sensor Dashboard
 
+A real-time IoT dashboard for home temperature and humidity, built with Node.js, MQTT and WebSockets.
 
+## Features
 
-A real-time IoT sensor dashboard built with Node.js, MQTT, and WebSockets.
+- Live temperature and humidity readings from an ESP32 + DHT22 sensor
+- Current weather for Kingston upon Thames via the Open-Meteo API
+- Temperature history chart with min / avg / max
+- Live message log, auto-reconnect if the server restarts
 
+## Tech stack
 
+- **Backend:** Node.js, Express, WebSockets
+- **Broker:** Mosquitto MQTT
+- **Frontend:** HTML, CSS, JavaScript, Chart.js
+- **Hardware:** ESP32 + DHT22 sensor (coming soon)
+- **Weather API:** Open-Meteo (free, no API key)
 
-\## Features
+## How to run
 
-\- Live temperature and humidity readings from ESP32 + DHT22 sensor
+1. Install and start Mosquitto: `brew install mosquitto && mosquitto`
+2. `npm install`
+3. `npm start`
+4. Open http://localhost:3000
 
-\- Real-time weather forecast for Kingston upon Thames via Open-Meteo API
+Sensors publish to `home/sensor/temp` and `home/sensor/rh`. To test without hardware:
 
-\- Dynamic weather icons based on current conditions
+```sh
+mosquitto_pub -t home/sensor/temp -m 21.4
+mosquitto_pub -t home/sensor/rh -m 48
+```
 
-\- Live message log
-
-
-
-\## Tech Stack
-
-\- \*\*Backend:\*\* Node.js, Express, WebSockets
-
-\- \*\*Broker:\*\* Mosquitto MQTT
-
-\- \*\*Frontend:\*\* HTML, CSS, JavaScript
-
-\- \*\*Hardware:\*\* ESP32 + DHT22 sensor (coming soon)
-
-\- \*\*Weather API:\*\* Open-Meteo (free, no API key needed)
-
-
-
-\## How to Run
-
-1\. Install and start Mosquitto broker
-
-2\. Run `npm install`
-
-3\. Run `node TempRHServer.js`
-
-4\. Open `http://localhost:3000`
-
-
-
-\## Hardware (Coming Soon)
-
-ESP32 + DHT22 sensor publishing real temperature and humidity via MQTT over WiFi.
-
+`PORT` and `MQTT_URL` can be set as environment variables.

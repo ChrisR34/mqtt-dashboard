@@ -1,10 +1,10 @@
 {
   "name": "mqtt-dashboard",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Real-time home temperature and humidity dashboard over MQTT and WebSockets",
+  "main": "TempRHServer.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node TempRHServer.js"
   },
   "keywords": [],
   "author": "",
