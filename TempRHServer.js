@@ -36,11 +36,19 @@ wss.on('connection', ws => {
 });
 
 const mqttClient = mqtt.connect(MQTT_URL);
+let lastMqttError = null;
 mqttClient.on('connect', () => {
+  lastMqttError = null;
   console.log(`Connected to MQTT broker at ${MQTT_URL}`);
   mqttClient.subscribe('home/sensor/#');
 });
-mqttClient.on('error', err => console.error('MQTT error:', err.message));
+// The client retries every second; log each distinct error once instead of on every retry
+mqttClient.on('error', err => {
+  const reason = err.code || err.message;
+  if (reason === lastMqttError) return;
+  lastMqttError = reason;
+  console.error(`MQTT error: ${reason} (is Mosquitto running? retrying...)`);
+});
 mqttClient.on('message', (topic, message) => {
   console.log(`${topic}: ${message}`);
   broadcast(topic, message.toString());
