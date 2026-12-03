@@ -81,7 +81,7 @@ function handle({ topic, data }) {
     $('forecast').textContent = w.temperature_2m.toFixed(1);
     $('weather-icon').textContent = weatherIcon(w.weathercode);
     $('wind').textContent = w.windspeed_10m.toFixed(1);
-    log(`Kingston weather: ${w.temperature_2m}°C, ${w.relative_humidity_2m}% RH, wind ${w.windspeed_10m} km/h`);
+    log(`Outside weather: ${w.temperature_2m}°C, ${w.relative_humidity_2m}% RH, wind ${w.windspeed_10m} km/h`);
     return;
   }
   if (topic.includes('temp')) addTemp(parseFloat(data));

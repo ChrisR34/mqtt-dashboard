@@ -5,7 +5,7 @@ A real-time IoT dashboard for home temperature and humidity, built with Node.js,
 ## Features
 
 - Live temperature and humidity readings from an ESP32 + DHT22 sensor
-- Current weather for Kingston upon Thames via the Open-Meteo API
+- Current outside weather for any location via the Open-Meteo API
 - Temperature history chart with min / avg / max
 - Live message log, auto-reconnect if the server restarts
 - Light, Neon and Lime themes, remembered per browser
@@ -45,4 +45,4 @@ mosquitto_pub -t home/sensor/rh -m 48
 ## Configuration
 
 - `PORT` (default `3000`) and `MQTT_URL` (default `mqtt://localhost:1883`) can be set as environment variables.
-- The weather location is set by `latitude` / `longitude` in `WEATHER_URL` in `TempRHServer.js`.
+- `LAT` and `LON` set the weather location (default: Kingston upon Thames), e.g. `LAT=48.85 LON=2.35 npm start`.

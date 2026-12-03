@@ -6,7 +6,10 @@ const WebSocket = require('ws');
 
 const PORT = process.env.PORT || 3000;
 const MQTT_URL = process.env.MQTT_URL || 'mqtt://localhost:1883';
-const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=51.4123&longitude=-0.3007&current=temperature_2m,relative_humidity_2m,weathercode,windspeed_10m&timezone=Europe/London';
+const LAT = Number(process.env.LAT || 51.4123); // default: Kingston upon Thames
+const LON = Number(process.env.LON || -0.3007);
+if (!(Math.abs(LAT) <= 90 && Math.abs(LON) <= 180)) throw new Error('LAT and LON must be numbers, e.g. LAT=48.85 LON=2.35');
+const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,weathercode,windspeed_10m&timezone=auto`;
 const WEATHER_INTERVAL_MS = 5 * 60 * 1000;
 
 const app = express();
