@@ -8,6 +8,7 @@ A real-time IoT dashboard for home temperature and humidity, built with Node.js,
 - Current weather for Kingston upon Thames via the Open-Meteo API
 - Temperature history chart with min / avg / max
 - Live message log, auto-reconnect if the server restarts
+- Light, Neon and Lime themes, remembered per browser
 
 ## Tech stack
 
@@ -19,16 +20,29 @@ A real-time IoT dashboard for home temperature and humidity, built with Node.js,
 
 ## How to run
 
-1. Install and start Mosquitto: `brew install mosquitto && mosquitto`
-2. `npm install`
-3. `npm start`
-4. Open http://localhost:3000
+Requires [Node.js](https://nodejs.org) 18+ and the [Mosquitto](https://mosquitto.org/download/) MQTT broker.
 
-Sensors publish to `home/sensor/temp` and `home/sensor/rh`. To test without hardware:
+```sh
+git clone https://github.com/ChrisR34/mqtt-dashboard.git
+cd mqtt-dashboard
+npm install
+
+mosquitto -d    # start the broker in the background (macOS: brew install mosquitto)
+npm start       # then open http://localhost:3000
+```
+
+Stop with `Ctrl+C`, then `pkill mosquitto` to stop the broker.
+
+## Testing without hardware
+
+Sensors publish to `home/sensor/temp` and `home/sensor/rh`. In a second terminal:
 
 ```sh
 mosquitto_pub -t home/sensor/temp -m 21.4
 mosquitto_pub -t home/sensor/rh -m 48
 ```
 
-`PORT` and `MQTT_URL` can be set as environment variables.
+## Configuration
+
+- `PORT` (default `3000`) and `MQTT_URL` (default `mqtt://localhost:1883`) can be set as environment variables.
+- The weather location is set by `latitude` / `longitude` in `WEATHER_URL` in `TempRHServer.js`.
