@@ -15,7 +15,11 @@ const WEATHER_INTERVAL_MS = 5 * 60 * 1000;
 const app = express();
 app.use(express.static('public'));
 const server = http.createServer(app);
-const wss = new WebSocket.Server({ server });
+// Only accept WebSocket connections from this dashboard's own page, not from other websites open in the browser
+const wss = new WebSocket.Server({
+  server,
+  verifyClient: ({ origin, req }) => !origin || new URL(origin).host === req.headers.host
+});
 
 let lastWeather = null;
 
